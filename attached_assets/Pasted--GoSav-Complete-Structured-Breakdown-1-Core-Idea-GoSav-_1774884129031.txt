@@ -1,0 +1,342 @@
+# GoSav – Complete Structured Breakdown
+
+## 1. Core Idea
+
+GoSav is a real-time financial awareness system that transforms user spending behavior into a visual, emotional feedback loop using a virtual avatar displayed on the home screen.
+
+Instead of requiring users to open an app or analyze charts, GoSav passively monitors transactions and instantly reflects financial health through an evolving avatar.
+
+---
+
+## 2. Problem Being Solved
+
+### Current Issues
+
+* Digital payments remove friction (easy to spend)
+* Micro-transactions go unnoticed
+* No real-time feedback
+* Existing apps:
+
+  * Require manual checking
+  * Show delayed insights
+  * Lack behavioral influence
+
+### Solution Approach
+
+* Passive tracking
+* Instant feedback
+* Emotional visualization instead of data-heavy dashboards
+
+---
+
+## 3. Core System Flow
+
+Transaction Occurs
+→ SMS / Notification Received
+→ Data Extraction
+→ Spending Analysis
+→ Avatar State Calculation
+→ UI + Widget Update
+→ Backend Sync (optional)
+
+---
+
+## 4. Key Components
+
+### 4.1 Data Input Layer
+
+Sources:
+
+* Bank SMS
+* Payment app notifications (GPay, PhonePe, Paytm)
+
+Responsibilities:
+
+* Listen for incoming data
+* Filter relevant financial messages
+* Ignore OTP and irrelevant messages
+
+---
+
+### 4.2 Parsing Engine
+
+Purpose:
+Convert raw messages into structured data
+
+Extract:
+
+* Amount
+* Merchant
+* Timestamp
+* Transaction type (debit/credit)
+
+Approach:
+
+* Regex-based extraction
+* Extensible parsing patterns
+
+---
+
+### 4.3 Analyzer Engine
+
+Calculates:
+
+* dailySpend
+* dailyGoal
+* ratio = dailySpend / dailyGoal
+
+Acts as the decision-making core for avatar behavior
+
+---
+
+### 4.4 Avatar Engine (Core Logic)
+
+A deterministic state machine that converts financial data into visual states
+
+#### State Logic
+
+* <= 0.5 → EXCELLENT
+* <= 0.75 → GOOD
+* <= 1.0 → AVERAGE
+* <= 1.2 → WARNING
+* > 1.2 → CRITICAL
+
+---
+
+## 5. Avatar Systems
+
+### 5.1 Mood System
+
+* EXCELLENT → HAPPY
+* GOOD → CALM
+* AVERAGE → NEUTRAL
+* WARNING → STRESSED
+* CRITICAL → EXHAUSTED
+
+---
+
+### 5.2 Energy System
+
+Formula:
+energy = 100 - (ratio × 100)
+
+Constraints:
+
+* Minimum: 0
+* Maximum: 100
+
+Behavior Mapping:
+
+* 80–100 → Active
+* 50–80 → Normal
+* 30–50 → Slow
+* 0–30 → Weak
+
+---
+
+### 5.3 Environment System
+
+* EXCELLENT → Park
+* GOOD → Room
+* AVERAGE → Workspace
+* WARNING → Cloudy
+* CRITICAL → Storm
+
+---
+
+### 5.4 Evolution System
+
+Tracks consistency over time
+
+Logic:
+
+* ≥ 20 days → Stage 4
+* ≥ 10 days → Stage 3
+* ≥ 5 days → Stage 2
+* < 5 days → Stage 1
+
+Purpose:
+
+* Gamification
+* Long-term engagement
+
+---
+
+## 6. Widget System (Primary UX)
+
+Displays:
+
+* Avatar
+* Mood
+* Energy
+* Spending summary
+
+Sizes:
+
+* Small → Avatar only
+* Medium → Avatar + energy
+* Large → Full data
+
+Update Triggers:
+
+* New transaction
+* State change
+* Goal update
+* Daily reset
+
+---
+
+## 7. Frontend (React Native)
+
+Responsibilities:
+
+* Render avatar visuals
+* Show spending data
+* Provide settings and history
+
+Screens:
+
+1. Onboarding
+
+   * Permissions (SMS, Notifications)
+   * Set daily goal
+
+2. Home Screen
+
+   * Avatar
+   * Energy bar
+   * Spend vs goal
+
+3. History Screen
+
+   * Transaction list
+
+---
+
+## 8. Native Android Layer (Critical)
+
+Components:
+
+* SMS BroadcastReceiver
+* Notification Listener Service
+* App Widget Provider
+* Background workers (WorkManager)
+
+Responsibilities:
+
+* Real-time detection
+* Background execution
+* Efficient battery usage
+
+---
+
+## 9. Data Storage
+
+### Local Database
+
+Stores:
+
+* Transactions
+* Daily summaries
+* Avatar state
+* Goals
+
+Options:
+
+* Room (preferred)
+* SQLite
+
+---
+
+### Backend (Optional but Scalable)
+
+Tech:
+
+* Node.js / Firebase
+
+Purpose:
+
+* Data sync
+* Backup
+* Analytics
+
+---
+
+## 10. Data Models
+
+### User
+
+* userId
+* email
+* createdAt
+
+### Transaction
+
+* transactionId
+* userId
+* amount
+* merchant
+* timestamp
+
+### Goal
+
+* goalId
+* userId
+* dailyGoal
+
+### Avatar
+
+* userId
+* state
+* energy
+* stage
+* environment
+* timestamp
+
+---
+
+## 11. Privacy Design
+
+* No raw SMS stored
+* OTP ignored
+* Only structured data saved
+* Local processing preferred
+
+---
+
+## 12. Key Challenges
+
+1. SMS parsing accuracy
+2. Notification variability
+3. Background reliability
+4. Widget update latency
+5. Battery optimization
+
+---
+
+## 13. MVP Scope
+
+Must include:
+
+* SMS detection
+* Parser engine
+* Analyzer
+* Avatar state system
+* Widget display
+* Local database
+
+---
+
+## 14. Future Enhancements
+
+* AI-based categorization
+* Spending prediction
+* Smart nudges
+* Social features
+* Financial insights dashboard
+
+---
+
+## 15. Final Summary
+
+GoSav converts invisible financial behavior into visible emotional feedback using a real-time avatar system, making money management intuitive, passive, and engaging.

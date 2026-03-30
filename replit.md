@@ -4,6 +4,31 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## GoSav Mobile App
+
+GoSav is a real-time financial awareness app built with Expo (React Native). A virtual avatar reflects daily spending behavior through mood, energy, and environment states.
+
+### Key Features
+- **Avatar System**: 5 states (Excellent/Good/Average/Warning/Critical) driven by spend ratio
+- **Energy Bar**: Visual energy metric (100 - ratio×100)
+- **Environment**: Avatar background changes with state (park, room, workspace, cloudy, storm)
+- **Evolution Stages**: 4 stages based on consistent good days
+- **Transaction Logging**: Manual add with categories, filter by type
+- **Onboarding**: 3-step flow to set daily goal
+- **Local Storage**: AsyncStorage for all persistence (no backend needed)
+
+### App Structure (artifacts/mobile)
+- `context/AppContext.tsx` — Global state, avatar engine, storage
+- `constants/colors.ts` — Dark finance theme
+- `components/AvatarDisplay.tsx` — Animated avatar component
+- `components/EnergyBar.tsx` — Energy visualization
+- `components/SpendGauge.tsx` — Spend vs goal metrics
+- `components/AddTransactionSheet.tsx` — Modal for adding transactions
+- `components/TransactionItem.tsx` — Transaction list item
+- `app/(tabs)/index.tsx` — Home screen
+- `app/(tabs)/history.tsx` — Transaction history
+- `app/(tabs)/settings.tsx` — Goal settings + avatar guide
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
