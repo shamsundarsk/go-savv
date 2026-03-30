@@ -47,6 +47,8 @@ export interface DailySummary {
   underGoal: boolean;
 }
 
+export type AnimalType = "panda" | "cat" | "dog";
+
 interface AppContextType {
   transactions: Transaction[];
   dailyGoal: number;
@@ -55,10 +57,12 @@ interface AppContextType {
   dailySummaries: DailySummary[];
   consistentDays: number;
   hasOnboarded: boolean;
+  selectedAnimal: AnimalType;
   addTransaction: (t: Omit<Transaction, "id">) => void;
   setDailyGoal: (goal: number) => void;
   completeOnboarding: () => void;
   deleteTransaction: (id: string) => void;
+  setSelectedAnimal: (animal: AnimalType) => void;
   todayTransactions: Transaction[];
 }
 
@@ -139,6 +143,7 @@ const STORAGE_KEYS = {
   goal: "@gosav_goal",
   summaries: "@gosav_summaries",
   onboarded: "@gosav_onboarded",
+  animal: "@gosav_animal",
 };
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
@@ -146,6 +151,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [dailyGoal, setDailyGoalState] = useState(1500);
   const [dailySummaries, setDailySummaries] = useState<DailySummary[]>([]);
   const [hasOnboarded, setHasOnboarded] = useState(false);
+  const [selectedAnimal, setSelectedAnimalState] = useState<AnimalType>("panda");
 
   useEffect(() => {
     loadData();
@@ -153,18 +159,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   async function loadData() {
     try {
-      const [txJson, goalJson, summariesJson, onboardedJson] =
+      const [txJson, goalJson, summariesJson, onboardedJson, animalJson] =
         await Promise.all([
           AsyncStorage.getItem(STORAGE_KEYS.transactions),
           AsyncStorage.getItem(STORAGE_KEYS.goal),
           AsyncStorage.getItem(STORAGE_KEYS.summaries),
           AsyncStorage.getItem(STORAGE_KEYS.onboarded),
+          AsyncStorage.getItem(STORAGE_KEYS.animal),
         ]);
 
       if (txJson) setTransactions(JSON.parse(txJson));
       if (goalJson) setDailyGoalState(JSON.parse(goalJson));
       if (summariesJson) setDailySummaries(JSON.parse(summariesJson));
       if (onboardedJson) setHasOnboarded(JSON.parse(onboardedJson));
+      if (animalJson) setSelectedAnimalState(JSON.parse(animalJson));
     } catch (_) {}
   }
 
@@ -217,6 +225,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     await AsyncStorage.setItem(STORAGE_KEYS.onboarded, JSON.stringify(true));
   }, []);
 
+  const setSelectedAnimal = useCallback(async (animal: AnimalType) => {
+    setSelectedAnimalState(animal);
+    await AsyncStorage.setItem(STORAGE_KEYS.animal, JSON.stringify(animal));
+  }, []);
+
   return (
     <AppContext.Provider
       value={{
@@ -227,10 +240,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         dailySummaries,
         consistentDays,
         hasOnboarded,
+        selectedAnimal,
         addTransaction,
         setDailyGoal,
         completeOnboarding,
         deleteTransaction,
+        setSelectedAnimal,
         todayTransactions,
       }}
     >

@@ -10,7 +10,7 @@ import {
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import AvatarDisplay from "@/components/AvatarDisplay";
+import AnimalAvatar from "@/components/AnimalAvatar";
 import EnergyBar from "@/components/EnergyBar";
 import SpendGauge from "@/components/SpendGauge";
 import AddTransactionSheet from "@/components/AddTransactionSheet";
@@ -20,7 +20,7 @@ import { useApp } from "@/context/AppContext";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
-  const { avatar, dailySpend, dailyGoal, todayTransactions, addTransaction, deleteTransaction } =
+  const { avatar, dailySpend, dailyGoal, todayTransactions, addTransaction, deleteTransaction, selectedAnimal } =
     useApp();
   const [showAddSheet, setShowAddSheet] = useState(false);
 
@@ -70,7 +70,7 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.avatarSection}>
-          <AvatarDisplay avatar={avatar} size={150} />
+          <AnimalAvatar avatar={avatar} animal={selectedAnimal} size={150} />
         </View>
 
         <View style={styles.card}>

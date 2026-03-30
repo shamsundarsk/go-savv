@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import {
   Alert,
+  Image,
   Platform,
   ScrollView,
   StyleSheet,
@@ -13,7 +14,7 @@ import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Colors from "@/constants/colors";
-import { useApp } from "@/context/AppContext";
+import { AnimalType, useApp } from "@/context/AppContext";
 
 const STATE_GUIDE = [
   {
@@ -61,7 +62,7 @@ function formatCurrency(amount: number): string {
 
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
-  const { dailyGoal, setDailyGoal, consistentDays, avatar, transactions } = useApp();
+  const { dailyGoal, setDailyGoal, consistentDays, avatar, transactions, selectedAnimal, setSelectedAnimal } = useApp();
   const [goalText, setGoalText] = useState(String(Math.round(dailyGoal)));
   const [editing, setEditing] = useState(false);
 
@@ -145,6 +146,57 @@ export default function SettingsScreen() {
         )}
         <Text style={styles.goalNote}>
           Your avatar's mood is calculated against this daily limit.
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Choose Your Companion</Text>
+        <Text style={styles.cardSubtitle}>
+          Your buddy reacts to your spending — happy when you save, sad when you overspend
+        </Text>
+        <View style={styles.animalGrid}>
+          {(
+            [
+              { key: "panda" as AnimalType, label: "Panda", happy: require("@/assets/images/animals/panda_happy.png"), sad: require("@/assets/images/animals/panda_sad.png") },
+              { key: "cat" as AnimalType, label: "Cat", happy: require("@/assets/images/animals/cat_happy.png"), sad: require("@/assets/images/animals/cat_sad.png") },
+              { key: "dog" as AnimalType, label: "Dog", happy: require("@/assets/images/animals/dog_happy.png"), sad: require("@/assets/images/animals/dog_sad.png") },
+            ]
+          ).map((animal) => {
+            const isSelected = selectedAnimal === animal.key;
+            return (
+              <TouchableOpacity
+                key={animal.key}
+                style={[
+                  styles.animalCard,
+                  isSelected && {
+                    borderColor: Colors.dark.tint,
+                    backgroundColor: Colors.dark.tint + "12",
+                  },
+                ]}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  setSelectedAnimal(animal.key);
+                }}
+                activeOpacity={0.75}
+              >
+                <View style={styles.animalPreviewRow}>
+                  <Image source={animal.happy} style={styles.animalThumb} resizeMode="contain" />
+                  <Image source={animal.sad} style={[styles.animalThumb, { opacity: 0.55 }]} resizeMode="contain" />
+                </View>
+                <Text style={[styles.animalLabel, isSelected && { color: Colors.dark.tint }]}>
+                  {animal.label}
+                </Text>
+                {isSelected && (
+                  <View style={styles.selectedDot}>
+                    <Feather name="check" size={10} color={Colors.dark.background} />
+                  </View>
+                )}
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+        <Text style={styles.animalHint}>
+          😊 Happy = under budget &nbsp;·&nbsp; 😐 Calm = on track &nbsp;·&nbsp; 😢 Sad = over budget
         </Text>
       </View>
 
@@ -468,5 +520,51 @@ const styles = StyleSheet.create({
     fontFamily: "Inter_400Regular",
     textAlign: "center",
     paddingTop: 8,
+  },
+  animalGrid: {
+    flexDirection: "row",
+    gap: 10,
+  },
+  animalCard: {
+    flex: 1,
+    backgroundColor: Colors.dark.surfaceElevated,
+    borderRadius: 16,
+    borderWidth: 2,
+    borderColor: Colors.dark.border,
+    padding: 10,
+    alignItems: "center",
+    gap: 6,
+    position: "relative",
+  },
+  animalPreviewRow: {
+    flexDirection: "row",
+    gap: 2,
+  },
+  animalThumb: {
+    width: 44,
+    height: 44,
+  },
+  animalLabel: {
+    color: Colors.dark.textSecondary,
+    fontSize: 13,
+    fontFamily: "Inter_600SemiBold",
+  },
+  selectedDot: {
+    position: "absolute",
+    top: 8,
+    right: 8,
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: Colors.dark.tint,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  animalHint: {
+    color: Colors.dark.textMuted,
+    fontSize: 12,
+    fontFamily: "Inter_400Regular",
+    textAlign: "center",
+    lineHeight: 18,
   },
 });
