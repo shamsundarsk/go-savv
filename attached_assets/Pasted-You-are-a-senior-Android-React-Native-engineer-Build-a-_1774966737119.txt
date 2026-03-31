@@ -1,0 +1,66 @@
+You are a senior Android + React Native engineer.
+
+Build a production-ready feature for a React Native app called GoSav that detects financial transactions from SMS and updates the app state in real time.
+
+This feature must work ONLY on Android and must follow proper system architecture, permissions, and privacy practices. Do not simulate data. Do not hardcode transactions.
+
+Implement the following system:
+
+Create a native Android module in Kotlin that listens for incoming SMS messages using a BroadcastReceiver. Request and handle READ_SMS, RECEIVE_SMS, and RECEIVE_BOOT_COMPLETED permissions properly. Ensure runtime permission handling is implemented from the React Native side.
+
+When an SMS is received, filter only relevant financial transaction messages. Ignore OTP messages, promotional messages, and spam. Use keyword filtering such as “debited”, “spent”, “credited”, “UPI”, “txn”, “INR”, “Rs”, “₹”.
+
+Implement a parsing engine in Kotlin that extracts structured data from SMS content. Extract the following fields:
+
+* amount (required)
+* transaction type (debit or credit)
+* merchant name (optional)
+* timestamp
+
+Support Indian bank formats such as:
+“Rs.250 spent on UPI”
+“INR 1,200 debited”
+“₹500 paid to Swiggy”
+
+Use regex-based parsing and make it extensible.
+
+After parsing, create a structured transaction object and store it in a local database. Use Room database on the native side or SQLite via React Native. Do NOT store raw SMS content, only structured fields.
+
+Create a bridge between the native module and React Native that sends the parsed transaction data immediately to the JS layer.
+
+In React Native:
+
+* Maintain a global state (Zustand or Redux)
+* Update daily spending when a new transaction arrives
+* Recalculate spending ratio and trigger avatar state update
+* Persist daily totals locally
+
+Also implement a fallback system using NotificationListenerService in Kotlin to capture payment notifications from apps like GPay, PhonePe, and Paytm. Parse them similarly.
+
+Ensure background reliability:
+
+* Use WorkManager if needed
+* Handle app killed state
+* Ensure the listener works after device reboot
+
+Implement strict privacy rules:
+
+* Do not store raw SMS
+* Ignore OTP messages
+* All processing must be on-device
+
+Provide:
+
+1. Native Kotlin module for SMS + notification listener
+2. React Native bridge module
+3. Parser engine with multiple regex patterns
+4. Local database setup
+5. Example test SMS messages
+6. Clear folder structure
+7. Setup instructions including permissions
+
+The system must follow this pipeline:
+
+SMS / Notification received → Filter → Parse → Structured Transaction → Store → Send to React Native → Update UI state
+
+Focus on correctness, modularity, and real-time updates. Do not simplify the architecture. This is a core production feature, not a prototype.
