@@ -8,17 +8,9 @@ interface Props {
   state: AvatarData["state"];
 }
 
-const STATE_COLORS: Record<AvatarData["state"], string> = {
-  EXCELLENT: Colors.dark.excellent,
-  GOOD: Colors.dark.good,
-  AVERAGE: Colors.dark.average,
-  WARNING: Colors.dark.warning,
-  CRITICAL: Colors.dark.critical,
-};
-
 export default function EnergyBar({ energy, state }: Props) {
   const widthAnim = useRef(new Animated.Value(0)).current;
-  const color = STATE_COLORS[state];
+  const isLow = energy < 40;
 
   useEffect(() => {
     Animated.timing(widthAnim, {
@@ -28,20 +20,20 @@ export default function EnergyBar({ energy, state }: Props) {
     }).start();
   }, [energy]);
 
-  const segments = [20, 40, 60, 80, 100];
-
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.label}>Energy</Text>
-        <Text style={[styles.value, { color }]}>{energy}%</Text>
+        <Text style={styles.label}>Energy Level</Text>
+        <Text style={[styles.value, { color: isLow ? Colors.light.error : Colors.light.secondary }]}>
+          {energy}%
+        </Text>
       </View>
       <View style={styles.barBg}>
         <Animated.View
           style={[
             styles.barFill,
             {
-              backgroundColor: color,
+              backgroundColor: isLow ? Colors.light.error : Colors.light.secondaryFixed,
               width: widthAnim.interpolate({
                 inputRange: [0, 1],
                 outputRange: ["0%", "100%"],
@@ -49,12 +41,6 @@ export default function EnergyBar({ energy, state }: Props) {
             },
           ]}
         />
-        {segments.map((seg) => (
-          <View
-            key={seg}
-            style={[styles.tick, { left: `${seg}%` as any }]}
-          />
-        ))}
       </View>
       <View style={styles.scaleRow}>
         <Text style={styles.scaleText}>Weak</Text>
@@ -65,50 +51,43 @@ export default function EnergyBar({ energy, state }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    gap: 8,
-  },
+  container: { gap: 8 },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
   label: {
-    color: Colors.dark.textSecondary,
-    fontSize: 13,
-    fontFamily: "Inter_500Medium",
+    fontSize: 10,
+    fontFamily: "SpaceGrotesk_700Bold",
+    color: Colors.light.onSurface,
     textTransform: "uppercase",
-    letterSpacing: 1,
+    letterSpacing: 1.5,
   },
   value: {
-    fontSize: 15,
-    fontFamily: "Inter_700Bold",
+    fontSize: 14,
+    fontFamily: "SpaceGrotesk_700Bold",
   },
   barBg: {
-    height: 10,
-    backgroundColor: Colors.dark.surfaceElevated,
-    borderRadius: 6,
+    height: 14,
+    backgroundColor: Colors.light.surfaceContainerLowest,
+    borderRadius: 7,
+    borderWidth: 2,
+    borderColor: Colors.light.primary,
     overflow: "hidden",
-    position: "relative",
   },
   barFill: {
     height: "100%",
-    borderRadius: 6,
-  },
-  tick: {
-    position: "absolute",
-    top: 0,
-    width: 1,
-    height: "100%",
-    backgroundColor: Colors.dark.background + "88",
+    borderRightWidth: 2,
+    borderRightColor: Colors.light.primary,
   },
   scaleRow: {
     flexDirection: "row",
     justifyContent: "space-between",
   },
   scaleText: {
-    color: Colors.dark.textMuted,
-    fontSize: 11,
-    fontFamily: "Inter_400Regular",
+    fontSize: 10,
+    fontFamily: "SpaceGrotesk_400Regular",
+    color: Colors.light.outline,
   },
 });

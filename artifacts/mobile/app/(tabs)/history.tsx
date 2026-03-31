@@ -18,24 +18,30 @@ import { Transaction, useApp } from "@/context/AppContext";
 
 type FilterType = "all" | "debit" | "credit";
 
-function groupByDate(txs: Transaction[]): { date: string; items: Transaction[] }[] {
-  const map = new Map<string, Transaction[]>();
+function groupByDate(txs: Transaction[]): { date: string; label: string; items: Transaction[] }[] {
+  const map = new Map<string, { label: string; items: Transaction[] }>();
   for (const tx of txs) {
-    const key = new Date(tx.timestamp).toLocaleDateString("en-IN", {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-    });
-    if (!map.has(key)) map.set(key, []);
-    map.get(key)!.push(tx);
+    const d = new Date(tx.timestamp);
+    const key = d.toISOString().split("T")[0];
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    let label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    if (d.toDateString() === today.toDateString()) {
+      label = `Today — ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+    } else if (d.toDateString() === yesterday.toDateString()) {
+      label = `Yesterday — ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+    }
+    if (!map.has(key)) map.set(key, { label, items: [] });
+    map.get(key)!.items.push(tx);
   }
-  return Array.from(map.entries()).map(([date, items]) => ({ date, items }));
+  return Array.from(map.entries()).map(([date, { label, items }]) => ({ date, label, items }));
 }
 
-function formatCurrency(amount: number): string {
-  if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)}L`;
-  if (amount >= 1000) return `₹${(amount / 1000).toFixed(1)}K`;
-  return `₹${amount.toFixed(0)}`;
+function fmtCurrency(amount: number): string {
+  if (amount >= 100000) return `$${(amount / 100000).toFixed(1)}L`;
+  if (amount >= 1000) return `$${(amount / 1000).toFixed(1)}K`;
+  return `$${amount.toFixed(0)}`;
 }
 
 export default function HistoryScreen() {
@@ -44,6 +50,9 @@ export default function HistoryScreen() {
   const [filter, setFilter] = useState<FilterType>("all");
   const [showAdd, setShowAdd] = useState(false);
 
+  const topPadding = Platform.OS === "web" ? 67 : insets.top;
+  const bottomPadding = Platform.OS === "web" ? 34 : 0;
+
   const filtered = useMemo(() => {
     if (filter === "all") return transactions;
     return transactions.filter((t) => t.type === filter);
@@ -51,17 +60,8 @@ export default function HistoryScreen() {
 
   const grouped = useMemo(() => groupByDate(filtered), [filtered]);
 
-  const totalDebit = useMemo(
-    () => transactions.filter((t) => t.type === "debit").reduce((s, t) => s + t.amount, 0),
-    [transactions]
-  );
-  const totalCredit = useMemo(
-    () => transactions.filter((t) => t.type === "credit").reduce((s, t) => s + t.amount, 0),
-    [transactions]
-  );
-
   function handleDelete(id: string) {
-    Alert.alert("Delete Transaction", "Remove this transaction?", [
+    Alert.alert("Delete", "Remove this transaction?", [
       { text: "Cancel", style: "cancel" },
       {
         text: "Delete",
@@ -79,40 +79,22 @@ export default function HistoryScreen() {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   }
 
-  const topPadding = Platform.OS === "web" ? 67 : insets.top;
-  const bottomPadding = Platform.OS === "web" ? 34 : 0;
-
   return (
     <View style={[styles.container, { paddingTop: topPadding }]}>
-      <View style={styles.header}>
-        <Text style={styles.title}>History</Text>
-        <TouchableOpacity
-          style={styles.addBtn}
-          onPress={() => setShowAdd(true)}
-          activeOpacity={0.8}
-        >
-          <Feather name="plus" size={18} color={Colors.dark.background} />
+      <View style={styles.topBar}>
+        <Text style={styles.logo}>GoSav</Text>
+        <TouchableOpacity onPress={() => setShowAdd(true)} style={styles.addBtn}>
+          <Feather name="plus" size={18} color={Colors.light.onPrimary} />
         </TouchableOpacity>
       </View>
 
-      <View style={styles.summaryRow}>
-        <View style={styles.summaryCard}>
-          <Text style={styles.summaryLabel}>Total Spent</Text>
-          <Text style={[styles.summaryValue, { color: Colors.dark.critical }]}>
-            {formatCurrency(totalDebit)}
+      <View style={styles.titleSection}>
+        <Text style={styles.pageTitle}>History</Text>
+        <View style={styles.titleUnderline} />
+        <View style={styles.filterBadge}>
+          <Text style={styles.filterBadgeText}>
+            {filter === "all" ? "All" : filter === "debit" ? "Expenses" : "Income"}
           </Text>
-        </View>
-        <View style={styles.summaryDivider} />
-        <View style={styles.summaryCard}>
-          <Text style={styles.summaryLabel}>Total Income</Text>
-          <Text style={[styles.summaryValue, { color: Colors.dark.excellent }]}>
-            {formatCurrency(totalCredit)}
-          </Text>
-        </View>
-        <View style={styles.summaryDivider} />
-        <View style={styles.summaryCard}>
-          <Text style={styles.summaryLabel}>All Time</Text>
-          <Text style={styles.summaryValue}>{transactions.length} txns</Text>
         </View>
       </View>
 
@@ -120,21 +102,10 @@ export default function HistoryScreen() {
         {(["all", "debit", "credit"] as FilterType[]).map((f) => (
           <TouchableOpacity
             key={f}
-            style={[
-              styles.filterBtn,
-              filter === f && {
-                backgroundColor: Colors.dark.tint + "22",
-                borderColor: Colors.dark.tint,
-              },
-            ]}
+            style={[styles.filterBtn, filter === f && styles.filterBtnActive]}
             onPress={() => setFilter(f)}
           >
-            <Text
-              style={[
-                styles.filterText,
-                filter === f && { color: Colors.dark.tint },
-              ]}
-            >
+            <Text style={[styles.filterText, filter === f && styles.filterTextActive]}>
               {f === "all" ? "All" : f === "debit" ? "Expenses" : "Income"}
             </Text>
           </TouchableOpacity>
@@ -143,7 +114,7 @@ export default function HistoryScreen() {
 
       {grouped.length === 0 ? (
         <View style={styles.empty}>
-          <Feather name="clock" size={32} color={Colors.dark.textMuted} />
+          <Text style={styles.emptyEmoji}>📭</Text>
           <Text style={styles.emptyText}>No transactions yet</Text>
           <Text style={styles.emptyHint}>Log your first transaction to get started</Text>
         </View>
@@ -151,16 +122,11 @@ export default function HistoryScreen() {
         <FlatList
           data={grouped}
           keyExtractor={(item) => item.date}
-          contentContainerStyle={{ paddingBottom: bottomPadding + 120, paddingHorizontal: 20 }}
+          contentContainerStyle={{ paddingBottom: bottomPadding + 120, paddingHorizontal: 20, gap: 20 }}
           showsVerticalScrollIndicator={false}
           renderItem={({ item }) => (
-            <View style={styles.dateGroup}>
-              <View style={styles.dateHeaderRow}>
-                <Text style={styles.dateHeader}>{item.date}</Text>
-                <Text style={styles.dateSub}>
-                  {formatCurrency(item.items.filter(t => t.type === "debit").reduce((s, t) => s + t.amount, 0))} spent
-                </Text>
-              </View>
+            <View>
+              <Text style={styles.dateLabel}>{item.label}</Text>
               <View style={styles.groupCard}>
                 {item.items.map((tx, i) => (
                   <View key={tx.id}>
@@ -186,125 +152,138 @@ export default function HistoryScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.dark.background,
+    backgroundColor: Colors.light.surface,
   },
-  header: {
+  topBar: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 8,
+    paddingTop: 8,
+    paddingBottom: 4,
   },
-  title: {
-    color: Colors.dark.text,
-    fontSize: 28,
-    fontFamily: "Inter_700Bold",
+  logo: {
+    fontSize: 22,
+    fontFamily: "SpaceGrotesk_700Bold",
+    color: Colors.light.primary,
+    letterSpacing: 3,
+    textTransform: "uppercase",
   },
   addBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: Colors.dark.tint,
+    width: 36,
+    height: 36,
+    borderRadius: 8,
+    backgroundColor: Colors.light.primary,
     alignItems: "center",
     justifyContent: "center",
+    borderBottomWidth: 3,
+    borderRightWidth: 3,
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderColor: Colors.light.primaryContainer,
   },
-  summaryRow: {
+  titleSection: {
+    paddingHorizontal: 20,
+    marginBottom: 4,
     flexDirection: "row",
-    backgroundColor: Colors.dark.surface,
-    marginHorizontal: 20,
-    borderRadius: 16,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: Colors.dark.border,
-    marginBottom: 12,
-  },
-  summaryCard: {
-    flex: 1,
     alignItems: "center",
-    gap: 4,
+    gap: 12,
+    flexWrap: "wrap",
   },
-  summaryLabel: {
-    color: Colors.dark.textSecondary,
-    fontSize: 11,
-    fontFamily: "Inter_400Regular",
+  pageTitle: {
+    fontSize: 36,
+    fontFamily: "SpaceGrotesk_700Bold",
+    color: Colors.light.primary,
+    letterSpacing: -1,
+  },
+  titleUnderline: {
+    position: "absolute",
+    bottom: -2,
+    left: 20,
+    width: 40,
+    height: 3,
+    backgroundColor: Colors.light.secondary,
+  },
+  filterBadge: {
+    backgroundColor: Colors.light.secondaryContainer,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: Colors.light.primary,
+    marginLeft: "auto",
+  },
+  filterBadgeText: {
+    fontSize: 10,
+    fontFamily: "SpaceGrotesk_700Bold",
+    color: Colors.light.onSecondaryContainer,
     textTransform: "uppercase",
-    letterSpacing: 0.5,
-  },
-  summaryValue: {
-    color: Colors.dark.text,
-    fontSize: 16,
-    fontFamily: "Inter_700Bold",
-  },
-  summaryDivider: {
-    width: 1,
-    backgroundColor: Colors.dark.border,
+    letterSpacing: 1,
   },
   filterRow: {
     flexDirection: "row",
     gap: 8,
     paddingHorizontal: 20,
-    marginBottom: 12,
+    paddingVertical: 12,
   },
   filterBtn: {
     paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: Colors.dark.border,
-    backgroundColor: Colors.dark.surface,
+    paddingVertical: 7,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: Colors.light.outlineVariant,
+    backgroundColor: Colors.light.surfaceContainerLow,
+  },
+  filterBtnActive: {
+    backgroundColor: Colors.light.secondaryContainer,
+    borderColor: Colors.light.primary,
   },
   filterText: {
-    color: Colors.dark.textSecondary,
-    fontSize: 13,
-    fontFamily: "Inter_500Medium",
+    fontSize: 12,
+    fontFamily: "SpaceGrotesk_700Bold",
+    color: Colors.light.outline,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+  },
+  filterTextActive: {
+    color: Colors.light.onSecondaryContainer,
   },
   empty: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 12,
+    gap: 10,
   },
+  emptyEmoji: { fontSize: 40 },
   emptyText: {
-    color: Colors.dark.textSecondary,
     fontSize: 18,
-    fontFamily: "Inter_600SemiBold",
+    fontFamily: "SpaceGrotesk_700Bold",
+    color: Colors.light.onSurfaceVariant,
   },
   emptyHint: {
-    color: Colors.dark.textMuted,
-    fontSize: 14,
-    fontFamily: "Inter_400Regular",
+    fontSize: 13,
+    fontFamily: "SpaceGrotesk_400Regular",
+    color: Colors.light.outline,
+    textAlign: "center",
+    paddingHorizontal: 40,
   },
-  dateGroup: {
-    marginBottom: 20,
-    gap: 8,
-  },
-  dateHeaderRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  dateHeader: {
-    color: Colors.dark.textSecondary,
+  dateLabel: {
     fontSize: 12,
-    fontFamily: "Inter_600SemiBold",
+    fontFamily: "SpaceGrotesk_700Bold",
+    color: Colors.light.tertiary,
     textTransform: "uppercase",
-    letterSpacing: 1,
-  },
-  dateSub: {
-    color: Colors.dark.textMuted,
-    fontSize: 12,
-    fontFamily: "Inter_400Regular",
+    letterSpacing: 1.5,
+    marginBottom: 10,
   },
   groupCard: {
-    backgroundColor: Colors.dark.surface,
-    borderRadius: 16,
+    backgroundColor: Colors.light.surfaceContainerLowest,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: Colors.light.primary,
     paddingHorizontal: 16,
-    borderWidth: 1,
-    borderColor: Colors.dark.border,
   },
   sep: {
     height: 1,
-    backgroundColor: Colors.dark.border,
+    backgroundColor: Colors.light.surfaceContainerHighest,
   },
 });

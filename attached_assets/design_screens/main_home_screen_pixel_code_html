@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#fef9ea",
+              "outline-variant": "#c6c6c6",
+              "on-tertiary-container": "#ffffff",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#7b5644",
+              "inverse-on-surface": "#f6f1e2",
+              "secondary-fixed": "#73d9b5",
+              "inverse-primary": "#c6c6c6",
+              "secondary-fixed-dim": "#56bd9b",
+              "on-primary-fixed": "#ffffff",
+              "primary-container": "#3b3b3b",
+              "surface-container-highest": "#e7e2d4",
+              "tertiary": "#543324",
+              "primary-fixed-dim": "#474747",
+              "inverse-surface": "#323127",
+              "primary": "#000000",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed-dim": "#613e2e",
+              "on-tertiary": "#ffdbcc",
+              "on-surface-variant": "#474747",
+              "surface-container-high": "#ede8d9",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "background": "#fef9ea",
+              "on-background": "#1d1c13",
+              "surface-container-low": "#f8f3e4",
+              "on-secondary-container": "#002117",
+              "surface-variant": "#e7e2d4",
+              "surface-container": "#f3eedf",
+              "secondary": "#006c52",
+              "surface-tint": "#5e5e5e",
+              "on-tertiary-fixed": "#ffffff",
+              "on-primary": "#e2e2e2",
+              "on-primary-container": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed": "#002117",
+              "tertiary-container": "#946b59",
+              "primary-fixed": "#5e5e5e",
+              "on-tertiary-fixed-variant": "#ffdbcc",
+              "on-error-container": "#410002",
+              "on-surface": "#1d1c13",
+              "outline": "#777777",
+              "surface-bright": "#fef9ea",
+              "on-primary-fixed-variant": "#e2e2e2",
+              "on-secondary-fixed-variant": "#004433",
+              "secondary-container": "#81e7c3",
+              "surface-dim": "#dedacb"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Space Grotesk"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pixel-border {
+            box-shadow: 
+                0 -4px 0 0 #000,
+                0 4px 0 0 #000,
+                -4px 0 0 0 #000,
+                4px 0 0 0 #000;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-orange-50 dark:bg-stone-900 flex justify-between items-center w-full px-6 h-16 fixed top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest border-2 border-primary overflow-hidden">
+<img alt="Pixel-art character profile" class="w-full h-full object-cover" data-alt="vibrant pixel art character portrait with a friendly expression and colorful accessories on a clean light background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBukfSompSsb5N8G1noAYH3353Jqi7uCeYd97stfpKEmVjqIk_-cvZv0o2g5xAbiB46f2pMOTV5LjTdzmwFRnjjWxpBeNZbyJzO-AaHKOODuBe80eMrNMsE03kCzDtCOgZcXtHxlRIzYj5sMths_doe7CnSTyvmmTNMPzIWTgk5P-WFv1McgRh8WXu81_-042nx9RaTQonsSdF-B_g-iY2-aJ3ypbwuyiv4KFKmeJBNKTe5-UFVbxxwNzzTJZ86RZWEzKuH8QedV_lA"/>
+</div>
+<h1 class="font-['Space_Grotesk'] font-bold tracking-tighter text-black dark:text-white text-2xl uppercase tracking-widest">GoSav</h1>
+</div>
+<button class="material-symbols-outlined text-black dark:text-white hover:bg-stone-200/50 dark:hover:bg-stone-700/50 p-2 rounded-xl transition-all active:translate-y-0.5" data-icon="notifications">notifications</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-16 mb-24 px-6 pt-6 flex flex-col gap-8 max-w-2xl mx-auto w-full">
+<!-- Greeting Section -->
+<section class="flex justify-between items-end">
+<div>
+<p class="text-secondary font-bold text-sm tracking-widest uppercase mb-1">Welcome Back</p>
+<h2 class="text-4xl font-black tracking-tighter leading-none">Hi, User!</h2>
+</div>
+<div class="text-right">
+<p class="text-primary/60 font-medium text-xs uppercase tracking-tighter">Monday</p>
+<p class="font-bold text-lg leading-tight">Oct 24, 2023</p>
+</div>
+</section>
+<!-- Bento Grid: Hero & Status -->
+<div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+<!-- Center Avatar Section -->
+<div class="md:col-span-4 relative group">
+<div class="aspect-square w-full rounded-xl bg-surface-container-low overflow-hidden relative border-4 border-primary">
+<img alt="Pixel Environment background" class="absolute inset-0 w-full h-full object-cover opacity-30" data-alt="abstract pixelated landscape of a minimalist forest with soft green and yellow geometric trees under a digital sun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADfyRj8qBK8J-AP4X4BkZosm4hAgiBdhms4MeNEUJnKOHA9MSz5WzfkrURnoXPNRuaTGTw6Zse3rZbmXri0NdzBb3XYC4cENnUMev1OfU-M1yw5zE03Jt6cTmqZhOYuMpV8-VS0yLyV_C48C5SdcC_uCAUbTpLS725pszBvHNMFLEZwD32qWgi9O-K6K35yB4WdFYqK1VtNl403mIfd7oLqNnEek6N_1PWW2PLSj4HHxbMAygv3lRVcLxmY_0qzQ4VmkRXY_lYHTf-"/>
+<div class="absolute inset-0 flex items-center justify-center p-8">
+<img alt="Active Pixel-art character" class="h-4/5 drop-shadow-[0_10px_0_rgba(0,0,0,0.1)]" data-alt="large detailed pixel art character standing confidently in a stylish digital outfit with bold outlines and vibrant colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjyPLWCOCQfSgKP33AeVr93PRVjqCStT2hQF-Oz3k3eMpWgte2YIwf0EWbnFpQ9tnCILzlV6sMuqe2Zi7lQq-XEadDkhpp3sFPcQj6f7jwm7YbUIQGzTulN_2DBvunY1jsGhd-pKIviQODlQjrzA3HZl3vmbTvxvZve_WFmvParMt-r9wW8wGrzFtu6ObqCTX5JI9JQzFPOtiwUtbvZZ9xaFTgLeKAfOyw1OXN4AHc6cGzCENnyL0Ccq-08vVuH5I6B6Iy3c7kCcc5"/>
+</div>
+<!-- Floating HUD (Glassmorphism) -->
+<div class="absolute bottom-4 left-4 right-4 bg-surface-variant/80 backdrop-blur-md p-4 rounded-xl border-2 border-primary/10 flex items-center justify-between">
+<div>
+<p class="text-[10px] font-black uppercase text-primary/40 leading-none mb-1">Status</p>
+<p class="text-lg font-bold tracking-tight">Feeling Great</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<p class="text-xs font-black">Happy</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Column -->
+<div class="md:col-span-2 flex flex-col gap-4">
+<!-- Energy Card -->
+<div class="bg-surface-container-high p-5 rounded-xl border-b-4 border-r-4 border-primary flex flex-col justify-between h-full">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary text-3xl">bolt</span>
+<p class="text-2xl font-black">85%</p>
+</div>
+<div>
+<p class="font-bold text-xs uppercase tracking-widest mb-2">Energy Level</p>
+<div class="w-full h-4 bg-surface-container-lowest border-2 border-primary rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-[85%] border-r-2 border-primary"></div>
+</div>
+</div>
+</div>
+<!-- Quick Action Card -->
+<div class="bg-primary text-on-primary p-5 rounded-xl border-b-4 border-r-4 border-primary-container flex flex-col items-center justify-center text-center gap-2 hover:translate-y-[-2px] transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-3xl">add_circle</span>
+<p class="font-bold text-xs uppercase tracking-tight">Log Expense</p>
+</div>
+</div>
+</div>
+<!-- Progress Tracking Section -->
+<section class="bg-surface-container-lowest p-6 rounded-xl border-2 border-primary">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-black text-xl tracking-tighter uppercase">Spending vs Goal</h3>
+<p class="text-xs text-primary/60 font-medium">Daily Limit: $45.00</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black text-secondary">$32.50</p>
+<p class="text-[10px] font-bold uppercase tracking-widest">Spent Today</p>
+</div>
+</div>
+<!-- Segmented Progress Bar -->
+<div class="flex gap-1 h-8">
+<div class="flex-1 bg-secondary border-2 border-primary rounded-lg"></div>
+<div class="flex-1 bg-secondary border-2 border-primary rounded-lg"></div>
+<div class="flex-1 bg-secondary border-2 border-primary rounded-lg"></div>
+<div class="flex-1 bg-secondary border-2 border-primary rounded-lg"></div>
+<div class="flex-1 bg-surface-container-highest border-2 border-primary rounded-lg"></div>
+<div class="flex-1 bg-surface-container-highest border-2 border-primary rounded-lg"></div>
+</div>
+<div class="mt-4 flex justify-between items-center bg-surface-container-low px-4 py-3 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="text-xs font-bold">On track for your savings goal!</p>
+</div>
+<span class="material-symbols-outlined text-primary/40">arrow_forward_ios</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-orange-50 dark:bg-stone-900 fixed bottom-0 w-full flex justify-around items-center px-4 pt-2 pb-6 z-50 rounded-t-xl border-t-4 border-black dark:border-stone-800">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-400 rounded-xl px-4 py-1 border-2 border-black dark:border-emerald-500 transition-transform duration-75 active:translate-y-1" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">Home</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center text-stone-600 dark:text-stone-400 px-4 py-1 hover:bg-stone-200 dark:hover:bg-stone-800 transition-transform duration-75 active:translate-y-1" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">History</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-stone-600 dark:text-stone-400 px-4 py-1 hover:bg-stone-200 dark:hover:bg-stone-800 transition-transform duration-75 active:translate-y-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">Settings</span>
+</a>
+</nav>
+</body></html>

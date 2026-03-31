@@ -39,20 +39,11 @@ export default function AddTransactionSheet({ visible, onClose, onAdd }: Props) 
 
   function handleAdd() {
     const amt = parseFloat(amount);
-    if (!amt || amt <= 0) {
-      Alert.alert("Invalid Amount", "Please enter a valid amount.");
-      return;
-    }
-    if (!merchant.trim()) {
-      Alert.alert("Missing Merchant", "Please enter a merchant name.");
-      return;
-    }
+    if (!amt || amt <= 0) { Alert.alert("Invalid Amount", "Enter a valid amount."); return; }
+    if (!merchant.trim()) { Alert.alert("Missing Merchant", "Enter a merchant name."); return; }
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     onAdd(amt, merchant.trim(), category, type);
-    setAmount("");
-    setMerchant("");
-    setCategory("food");
-    setType("debit");
+    setAmount(""); setMerchant(""); setCategory("food"); setType("debit");
     onClose();
   }
 
@@ -65,7 +56,7 @@ export default function AddTransactionSheet({ visible, onClose, onAdd }: Props) 
           <View style={styles.header}>
             <Text style={styles.title}>Add Transaction</Text>
             <TouchableOpacity onPress={onClose}>
-              <Feather name="x" size={22} color={Colors.dark.textSecondary} />
+              <Feather name="x" size={22} color={Colors.light.onSurfaceVariant} />
             </TouchableOpacity>
           </View>
 
@@ -73,39 +64,15 @@ export default function AddTransactionSheet({ visible, onClose, onAdd }: Props) 
             {(["debit", "credit"] as const).map((t) => (
               <TouchableOpacity
                 key={t}
-                style={[
-                  styles.typeBtn,
-                  type === t && {
-                    backgroundColor:
-                      t === "debit"
-                        ? Colors.dark.critical + "22"
-                        : Colors.dark.excellent + "22",
-                    borderColor:
-                      t === "debit" ? Colors.dark.critical : Colors.dark.excellent,
-                  },
-                ]}
+                style={[styles.typeBtn, type === t && (t === "debit" ? styles.typeBtnDebitActive : styles.typeBtnCreditActive)]}
                 onPress={() => setType(t)}
               >
                 <Feather
                   name={t === "debit" ? "arrow-up-circle" : "arrow-down-circle"}
                   size={16}
-                  color={
-                    type === t
-                      ? t === "debit"
-                        ? Colors.dark.critical
-                        : Colors.dark.excellent
-                      : Colors.dark.textSecondary
-                  }
+                  color={type === t ? (t === "debit" ? Colors.light.error : Colors.light.secondary) : Colors.light.outline}
                 />
-                <Text
-                  style={[
-                    styles.typeBtnText,
-                    type === t && {
-                      color:
-                        t === "debit" ? Colors.dark.critical : Colors.dark.excellent,
-                    },
-                  ]}
-                >
+                <Text style={[styles.typeBtnText, type === t && { color: t === "debit" ? Colors.light.error : Colors.light.secondary, fontFamily: "SpaceGrotesk_700Bold" }]}>
                   {t === "debit" ? "Expense" : "Income"}
                 </Text>
               </TouchableOpacity>
@@ -113,14 +80,14 @@ export default function AddTransactionSheet({ visible, onClose, onAdd }: Props) 
           </View>
 
           <View style={styles.inputGroup}>
-            <Text style={styles.inputLabel}>Amount (₹)</Text>
+            <Text style={styles.inputLabel}>Amount ($)</Text>
             <TextInput
               style={styles.input}
               value={amount}
               onChangeText={setAmount}
               keyboardType="numeric"
               placeholder="0"
-              placeholderTextColor={Colors.dark.textMuted}
+              placeholderTextColor={Colors.light.outlineVariant}
               returnKeyType="next"
             />
           </View>
@@ -131,8 +98,8 @@ export default function AddTransactionSheet({ visible, onClose, onAdd }: Props) 
               style={styles.input}
               value={merchant}
               onChangeText={setMerchant}
-              placeholder="e.g. Zomato, Petrol pump..."
-              placeholderTextColor={Colors.dark.textMuted}
+              placeholder="e.g. Coffee shop, Grocery..."
+              placeholderTextColor={Colors.light.outlineVariant}
               returnKeyType="done"
             />
           </View>
@@ -143,30 +110,11 @@ export default function AddTransactionSheet({ visible, onClose, onAdd }: Props) 
               {CATEGORIES.map((cat) => (
                 <TouchableOpacity
                   key={cat.key}
-                  style={[
-                    styles.catBtn,
-                    category === cat.key && {
-                      backgroundColor: Colors.dark.tint + "22",
-                      borderColor: Colors.dark.tint,
-                    },
-                  ]}
+                  style={[styles.catBtn, category === cat.key && styles.catBtnActive]}
                   onPress={() => setCategory(cat.key)}
                 >
-                  <Feather
-                    name={cat.icon as any}
-                    size={14}
-                    color={
-                      category === cat.key
-                        ? Colors.dark.tint
-                        : Colors.dark.textSecondary
-                    }
-                  />
-                  <Text
-                    style={[
-                      styles.catLabel,
-                      category === cat.key && { color: Colors.dark.tint },
-                    ]}
-                  >
+                  <Feather name={cat.icon as any} size={13} color={category === cat.key ? Colors.light.secondary : Colors.light.outline} />
+                  <Text style={[styles.catLabel, category === cat.key && { color: Colors.light.secondary, fontFamily: "SpaceGrotesk_700Bold" }]}>
                     {cat.label}
                   </Text>
                 </TouchableOpacity>
@@ -186,23 +134,27 @@ export default function AddTransactionSheet({ visible, onClose, onAdd }: Props) 
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: "#00000088",
+    backgroundColor: "rgba(0,0,0,0.4)",
     justifyContent: "flex-end",
   },
   sheet: {
-    backgroundColor: Colors.dark.surface,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    backgroundColor: Colors.light.surfaceContainerLowest,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    borderTopWidth: 4,
+    borderLeftWidth: 2,
+    borderRightWidth: 2,
+    borderColor: Colors.light.primary,
     padding: 24,
-    gap: 20,
+    gap: 18,
   },
   handle: {
     width: 40,
     height: 4,
-    backgroundColor: Colors.dark.border,
+    backgroundColor: Colors.light.surfaceContainerHighest,
     borderRadius: 2,
     alignSelf: "center",
-    marginBottom: -8,
+    marginBottom: -4,
   },
   header: {
     flexDirection: "row",
@@ -210,13 +162,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   title: {
-    color: Colors.dark.text,
+    color: Colors.light.primary,
     fontSize: 18,
-    fontFamily: "Inter_700Bold",
+    fontFamily: "SpaceGrotesk_700Bold",
+    letterSpacing: -0.3,
   },
   typeToggle: {
     flexDirection: "row",
-    gap: 12,
+    gap: 10,
   },
   typeBtn: {
     flex: 1,
@@ -225,35 +178,41 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
     paddingVertical: 10,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.dark.border,
-    backgroundColor: Colors.dark.surfaceElevated,
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: Colors.light.outlineVariant,
+    backgroundColor: Colors.light.surfaceContainerLow,
+  },
+  typeBtnDebitActive: {
+    backgroundColor: "#FFF0F0",
+    borderColor: Colors.light.error,
+  },
+  typeBtnCreditActive: {
+    backgroundColor: Colors.light.secondaryContainer,
+    borderColor: Colors.light.secondary,
   },
   typeBtnText: {
-    color: Colors.dark.textSecondary,
+    color: Colors.light.outline,
     fontSize: 14,
-    fontFamily: "Inter_500Medium",
+    fontFamily: "SpaceGrotesk_500Medium",
   },
-  inputGroup: {
-    gap: 8,
-  },
+  inputGroup: { gap: 6 },
   inputLabel: {
-    color: Colors.dark.textSecondary,
-    fontSize: 13,
-    fontFamily: "Inter_500Medium",
+    color: Colors.light.onSurfaceVariant,
+    fontSize: 11,
+    fontFamily: "SpaceGrotesk_700Bold",
     textTransform: "uppercase",
-    letterSpacing: 0.5,
+    letterSpacing: 1,
   },
   input: {
-    backgroundColor: Colors.dark.surfaceElevated,
-    color: Colors.dark.text,
-    borderRadius: 12,
+    backgroundColor: Colors.light.surfaceContainerHighest,
+    color: Colors.light.primary,
+    borderRadius: 10,
     padding: 14,
     fontSize: 16,
-    fontFamily: "Inter_400Regular",
-    borderWidth: 1,
-    borderColor: Colors.dark.border,
+    fontFamily: "SpaceGrotesk_500Medium",
+    borderWidth: 2,
+    borderColor: Colors.light.outlineVariant,
   },
   categoryGrid: {
     flexDirection: "row",
@@ -263,29 +222,40 @@ const styles = StyleSheet.create({
   catBtn: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: 5,
     paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: Colors.dark.border,
-    backgroundColor: Colors.dark.surfaceElevated,
+    paddingVertical: 7,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: Colors.light.outlineVariant,
+    backgroundColor: Colors.light.surfaceContainerLow,
+  },
+  catBtnActive: {
+    backgroundColor: Colors.light.secondaryContainer,
+    borderColor: Colors.light.secondary,
   },
   catLabel: {
-    color: Colors.dark.textSecondary,
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
+    color: Colors.light.outline,
+    fontSize: 12,
+    fontFamily: "SpaceGrotesk_500Medium",
   },
   addBtn: {
-    backgroundColor: Colors.dark.tint,
-    borderRadius: 14,
+    backgroundColor: Colors.light.primary,
+    borderRadius: 12,
     paddingVertical: 16,
     alignItems: "center",
+    borderBottomWidth: 4,
+    borderRightWidth: 4,
+    borderTopWidth: 2,
+    borderLeftWidth: 2,
+    borderColor: Colors.light.primaryContainer,
     marginTop: 4,
   },
   addBtnText: {
-    color: Colors.dark.background,
+    color: Colors.light.onPrimary,
     fontSize: 16,
-    fontFamily: "Inter_700Bold",
+    fontFamily: "SpaceGrotesk_700Bold",
+    textTransform: "uppercase",
+    letterSpacing: 1,
   },
 });

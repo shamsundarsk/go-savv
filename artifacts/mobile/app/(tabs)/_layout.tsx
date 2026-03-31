@@ -1,111 +1,88 @@
-import { BlurView } from "expo-blur";
-import { isLiquidGlassAvailable } from "expo-glass-effect";
 import { Tabs } from "expo-router";
-import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
-import { SymbolView } from "expo-symbols";
 import { Feather } from "@expo/vector-icons";
 import React from "react";
-import { Platform, StyleSheet, View, useColorScheme } from "react-native";
+import { Platform, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Colors from "@/constants/colors";
 
-function NativeTabLayout() {
+function TabBarIcon({ name, focused }: { name: any; focused: boolean }) {
   return (
-    <NativeTabs>
-      <NativeTabs.Trigger name="index">
-        <Icon sf={{ default: "house", selected: "house.fill" }} />
-        <Label>Home</Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="history">
-        <Icon sf={{ default: "list.bullet", selected: "list.bullet.rectangle.fill" }} />
-        <Label>History</Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="settings">
-        <Icon sf={{ default: "gearshape", selected: "gearshape.fill" }} />
-        <Label>Settings</Label>
-      </NativeTabs.Trigger>
-    </NativeTabs>
+    <View style={[styles.tabItem, focused && styles.tabItemActive]}>
+      <Feather
+        name={name}
+        size={20}
+        color={focused ? Colors.light.secondary : Colors.light.outline}
+      />
+      <Text style={[styles.tabLabel, focused && styles.tabLabelActive]}>
+        {name === "home" ? "Home" : name === "list" ? "History" : "Settings"}
+      </Text>
+    </View>
   );
 }
 
-function ClassicTabLayout() {
-  const isDark = true;
-  const isIOS = Platform.OS === "ios";
-  const isWeb = Platform.OS === "web";
+export default function TabLayout() {
+  const insets = useSafeAreaInsets();
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: Colors.dark.tint,
-        tabBarInactiveTintColor: Colors.dark.tabIconDefault,
+        tabBarShowLabel: false,
         tabBarStyle: {
           position: "absolute",
-          backgroundColor: isIOS ? "transparent" : Colors.dark.tabBarBg,
-          borderTopWidth: isWeb ? 1 : 0,
-          borderTopColor: Colors.dark.border,
+          backgroundColor: Colors.light.surface,
+          borderTopWidth: 4,
+          borderTopColor: Colors.light.primary,
           elevation: 0,
-          ...(isWeb ? { height: 84 } : {}),
+          height: Platform.OS === "web" ? 72 : (insets.bottom + 64),
+          paddingBottom: Platform.OS === "web" ? 8 : insets.bottom,
         },
-        tabBarBackground: () =>
-          isIOS ? (
-            <BlurView
-              intensity={100}
-              tint="dark"
-              style={StyleSheet.absoluteFill}
-            />
-          ) : isWeb ? (
-            <View
-              style={[
-                StyleSheet.absoluteFill,
-                { backgroundColor: Colors.dark.tabBarBg },
-              ]}
-            />
-          ) : null,
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
-          tabBarIcon: ({ color }) =>
-            isIOS ? (
-              <SymbolView name="house" tintColor={color} size={24} />
-            ) : (
-              <Feather name="home" size={22} color={color} />
-            ),
+          tabBarIcon: ({ focused }) => <TabBarIcon name="home" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="history"
         options={{
-          title: "History",
-          tabBarIcon: ({ color }) =>
-            isIOS ? (
-              <SymbolView name="list.bullet" tintColor={color} size={24} />
-            ) : (
-              <Feather name="list" size={22} color={color} />
-            ),
+          tabBarIcon: ({ focused }) => <TabBarIcon name="list" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
-          title: "Settings",
-          tabBarIcon: ({ color }) =>
-            isIOS ? (
-              <SymbolView name="gearshape" tintColor={color} size={24} />
-            ) : (
-              <Feather name="settings" size={22} color={color} />
-            ),
+          tabBarIcon: ({ focused }) => <TabBarIcon name="settings" focused={focused} />,
         }}
       />
     </Tabs>
   );
 }
 
-export default function TabLayout() {
-  if (isLiquidGlassAvailable()) {
-    return <NativeTabLayout />;
-  }
-  return <ClassicTabLayout />;
-}
+const styles = StyleSheet.create({
+  tabItem: {
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 20,
+    paddingVertical: 6,
+    borderRadius: 10,
+    gap: 2,
+  },
+  tabItemActive: {
+    backgroundColor: "#D5F5EA",
+    borderWidth: 2,
+    borderColor: Colors.light.primary,
+  },
+  tabLabel: {
+    fontSize: 9,
+    fontFamily: "SpaceGrotesk_700Bold",
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+    color: Colors.light.outline,
+  },
+  tabLabelActive: {
+    color: Colors.light.secondary,
+  },
+});

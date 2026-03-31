@@ -1,0 +1,85 @@
+# Design System Document: The Low-Res Luxury Framework
+
+## 1. Overview & Creative North Star
+**Creative North Star: "The Analog Architect"**
+
+This design system rejects the clinical precision of modern "retina" design in favor of a curated, high-end pixel aesthetic. It is a sophisticated nod to early digital nostalgia, reimagined through an editorial lens. We are not building a "retro game"; we are building a premium financial companion that treats every pixel as an intentional design choice.
+
+By combining the structural rigidity of a 4px grid with the warmth of a cream-paper foundation, we achieve a look that feels both human and engineered. The experience should feel like a high-end physical planner that has come to life—clean, calm, and slightly gamified to foster a sense of nurturing and growth.
+
+---
+
+## 2. Colors: Tonal Depth & The "No-Line" Rule
+The palette is rooted in an organic, tactile base, punctuated by high-contrast ink and soft, "digital-natural" accents.
+
+### The Palette
+- **Foundation:** `surface` (#fef9ea) - Our "paper" base.
+- **Ink:** `primary` (#000000) - Used for high-impact typography and structural "block" elements.
+- **Growth Accents:** `secondary` (#006c52) and its container variants. These mint-leaning tones represent progress and health.
+- **Tertiary Warmth:** `tertiary` (#543324) - Use this for earthy, grounding elements to prevent the UI from feeling too cold.
+
+### The "No-Line" Rule
+Traditional 1px hairline borders are strictly prohibited for sectioning. They create visual noise that disrupts the "pixel-block" aesthetic. Instead:
+- **Define boundaries** via background shifts. Use `surface-container-low` for large sections and `surface-container-high` for interactive zones.
+- **Nesting Hierarchy:** Treat the UI as layers of stacked paper. An inner card (`surface-container-lowest`) should sit atop a section (`surface-container-low`), which sits on the main `surface`. This creates "soft-touch" depth.
+
+### Signature Textures & Glass
+- **Glassmorphism:** For floating modals or "pixel-pet" HUDs, use a semi-transparent `surface_variant` with a `backdrop-blur`. This allows the "cream" background to bleed through, softening the edges of the rigid pixel grid.
+- **The Ink-Bleed Gradient:** For primary CTAs, use a subtle linear gradient from `primary` (#000000) to `primary_container` (#3b3b3b) to provide a "premium matte" finish rather than a flat, dead black.
+
+---
+
+## 3. Typography: Editorial Pixelation
+We use **Space Grotesk** to bridge the gap between technical "pixel" fonts and high-end editorial layouts.
+
+- **Display (display-lg/md):** Use sparingly for hero moments (e.g., total savings). These should feel like "big-ink" headlines in a boutique magazine.
+- **Headlines & Titles:** Set with tighter letter-spacing to emphasize the geometric, "blocked" nature of the font.
+- **Body & Labels:** Prioritize `body-md` for legibility. The contrast between the `on_surface` (#1d1c13) and the `surface` (#fef9ea) provides a calm, high-readability environment.
+
+*Note: In extreme "gamified" moments, a secondary pixel-font fallback can be used for numerical data to reinforce the virtual pet aesthetic.*
+
+---
+
+## 4. Elevation & Depth: Tonal Layering
+In this system, "Elevation" is a state of color, not a drop shadow.
+
+- **The Layering Principle:** Avoid the "Z-axis" obsession of Material Design. Depth is achieved by "stacking" surface tiers.
+    - Level 0: `surface` (The Floor)
+    - Level 1: `surface-container-low` (Content Sections)
+    - Level 2: `surface-container-highest` (Interactive Cards/Buttons)
+- **Ambient Shadows:** Only use shadows for "high-float" elements (e.g., a floating pet menu). Shadows must be extra-diffused (blur: 24px+) and use a tinted version of `on_surface` at 6% opacity. 
+- **The "Ghost Border" Fallback:** If a container requires a border for accessibility, use the `outline_variant` (#c6c6c6) at 20% opacity. This creates a "phantom edge" that guides the eye without cluttering the canvas.
+
+---
+
+## 5. Components: The Pixel-Block Kit
+
+### Buttons (The "Tactile Block")
+- **Primary:** Filled `primary` (#000000) with `on_primary` text. Border-radius: `xl` (12px).
+- **Secondary:** `secondary_container` (#81e7c3) with a "Ghost Border."
+- **Interaction:** On press, the button should shift 2px down/right to mimic a physical mechanical switch.
+
+### Cards & Lists (The "Sheet" Method)
+- **Rule:** Forbid divider lines.
+- **Separation:** Use `spacing-8` (1.75rem) of vertical white space or a background shift to `surface-container-highest` to separate list items.
+- **Radii:** Always use `xl` (12px) for outer containers and `lg` (8px) for inner nested elements.
+
+### The "Pet HUD" (Custom Component)
+- A floating, glassmorphic container (`surface_variant` at 80% opacity) positioned at the bottom of the screen. This houses the "gamified" elements of the app. It uses `surface-tint` to subtly highlight the pet’s current status.
+
+### Input Fields
+- Avoid "underlines." Use a solid block of `surface-container-highest` with a 12px radius. The label should be `label-md` in `primary`, sitting exactly 4px (spacing-1) above the input block.
+
+---
+
+## 6. Do’s and Don’ts
+
+### Do:
+- **Embrace Asymmetry:** Align text to the left but allow imagery or "pixel-art" pet elements to break the grid and overlap container edges.
+- **Use the 4px Grid:** Every margin, padding, and height must be a multiple of the 4px base (e.g., `spacing-4` = 0.9rem).
+- **Nurture the "Calm":** Use the `surface-container-lowest` color to create "breathing rooms" in the layout where no data is presented.
+
+### Don’t:
+- **No Hairlines:** Never use a 100% opaque 1px border. It breaks the "high-end paper" feel.
+- **No Generic Blues:** If you need an "info" state, use the Mint/Secondary tones. Avoid standard "Link Blue."
+- **No Traditional Shadows:** Never use a default #000000 25% opacity shadow. It will make the cream background look "dirty."

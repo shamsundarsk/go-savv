@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoSav Onboarding - Step 1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#fef9ea",
+              "outline-variant": "#c6c6c6",
+              "on-tertiary-container": "#ffffff",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#7b5644",
+              "inverse-on-surface": "#f6f1e2",
+              "secondary-fixed": "#73d9b5",
+              "inverse-primary": "#c6c6c6",
+              "secondary-fixed-dim": "#56bd9b",
+              "on-primary-fixed": "#ffffff",
+              "primary-container": "#3b3b3b",
+              "surface-container-highest": "#e7e2d4",
+              "tertiary": "#543324",
+              "primary-fixed-dim": "#474747",
+              "inverse-surface": "#323127",
+              "primary": "#000000",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed-dim": "#613e2e",
+              "on-tertiary": "#ffdbcc",
+              "on-surface-variant": "#474747",
+              "surface-container-high": "#ede8d9",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "background": "#fef9ea",
+              "on-background": "#1d1c13",
+              "surface-container-low": "#f8f3e4",
+              "on-secondary-container": "#002117",
+              "surface-variant": "#e7e2d4",
+              "surface-container": "#f3eedf",
+              "secondary": "#006c52",
+              "surface-tint": "#5e5e5e",
+              "on-tertiary-fixed": "#ffffff",
+              "on-primary": "#e2e2e2",
+              "on-primary-container": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed": "#002117",
+              "tertiary-container": "#946b59",
+              "primary-fixed": "#5e5e5e",
+              "on-tertiary-fixed-variant": "#ffdbcc",
+              "on-error-container": "#410002",
+              "on-surface": "#1d1c13",
+              "outline": "#777777",
+              "surface-bright": "#fef9ea",
+              "on-primary-fixed-variant": "#e2e2e2",
+              "on-secondary-fixed-variant": "#004433",
+              "secondary-container": "#81e7c3",
+              "surface-dim": "#dedacb"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Space Grotesk"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      /* Custom focus-ring for the pixel aesthetic */
+      .pixel-input:focus {
+        outline: none;
+        box-shadow: 4px 4px 0px 0px #006c52;
+      }
+      .pixel-button:active {
+        transform: translate(2px, 2px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation Header (Manual - Shell Suppressed for Onboarding) -->
+<header class="w-full px-6 h-16 flex justify-between items-center bg-orange-50 dark:bg-stone-900">
+<div class="text-2xl font-black text-black dark:text-white uppercase tracking-widest font-headline">GoSav</div>
+<div class="h-8 w-8 bg-surface-container-highest rounded-full flex items-center justify-center border-2 border-primary">
+<span class="material-symbols-outlined text-primary text-sm">person</span>
+</div>
+</header>
+<!-- Main Content: Task-Focused Onboarding -->
+<main class="flex-grow flex flex-col items-center justify-center px-8 relative">
+<!-- Background Decorative Pixel Element -->
+<div class="absolute top-12 left-8 opacity-10 select-none">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</div>
+<div class="w-full max-w-md space-y-12">
+<!-- Text Content -->
+<div class="space-y-4 text-center">
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-primary font-headline">
+                    What's Your Name?
+                </h1>
+<p class="text-lg text-on-surface-variant font-medium">
+                    Let's personalize your savings journey.
+                </p>
+</div>
+<!-- Focused Input Section -->
+<div class="relative group">
+<label class="block text-sm font-bold text-primary uppercase mb-2 tracking-widest ml-1" for="username">
+                    Your Name
+                </label>
+<input autocomplete="off" class="pixel-input w-full bg-surface-container-lowest border-4 border-primary p-6 text-2xl font-bold text-primary rounded-xl transition-all placeholder:text-outline-variant" id="username" name="username" placeholder="Enter name..." type="text"/>
+<!-- Asymmetric Decorative Element -->
+<div class="absolute -bottom-2 -right-2 w-full h-full border-4 border-secondary -z-10 rounded-xl opacity-20"></div>
+</div>
+<!-- Contextual Graphic (Pixel Pet Placeholder) -->
+<div class="flex justify-center pt-8">
+<div class="relative w-32 h-32 bg-secondary-container rounded-xl flex items-center justify-center overflow-hidden border-2 border-primary">
+<img alt="Minimalist pixel art character smiling friendly face" class="w-24 h-24 object-contain" data-alt="A friendly minimalist pixel art pet character with a round face and expressive eyes on a soft mint green background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMgqQEzSQBumy-mNajmfzOqRs29n08jcxRV_lFeEx1p9FwqU-x9iXgac9DUitZdirR89dxt5DfWA7QIhNkKn_uPe1RNYZaW8_vXdIKWK4aVVmN2ebCZfYVMbVlG5ymoeZQuFSiFTafp1kp5CrPdXIGhDK_1ujGnn66Gi4zxLrWsoS-TbK_A_FKq4QXnjQDsArbnsFTvtcO0GF7XDLzeFR0tddo5yuRha-HLybluvlFw1CjhoC2nJsBZvci4_0TZF4jwYnlV7edRrL7"/>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<footer class="p-8 w-full max-w-md mx-auto">
+<button class="pixel-button w-full bg-primary text-on-primary py-5 rounded-xl font-headline font-black text-xl uppercase tracking-widest flex justify-center items-center gap-2 shadow-[4px_4px_0px_0px_rgba(0,108,82,1)] transition-transform hover:bg-primary-container">
+            Next
+            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<!-- Progress Indicator -->
+<div class="mt-8 flex justify-center gap-3">
+<div class="h-2 w-8 bg-secondary rounded-full"></div>
+<div class="h-2 w-2 bg-surface-container-highest rounded-full"></div>
+<div class="h-2 w-2 bg-surface-container-highest rounded-full"></div>
+</div>
+</footer>
+<!-- Decorative Texture Layer -->
+<div class="fixed inset-0 pointer-events-none opacity-5 mix-blend-multiply" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKsSSuXGlQYPuMBxxWk1QIDOWhiz9Kwc5EicCMysp4-3cKNDQSLxDO3M847i5UW3deTKhUfnCMz9Vftjo1hrYLRADYpo09VzAjr2h3rsEOS9ItdjWD-po6EsymUAgEoBmSJyULHZvg6UYUsEFfXDdVidsr4QDfn-p9_v-RkkENsaq1uTOil9BSunJ3Gg69pm9shlu6FgsRxc_hdrbyqALyokpOOE83H8Pl1v-GPCjZr4qOyzFXsf8vM80J8YO-_cHu7kiP85nVPovp');"></div>
+</body></html>

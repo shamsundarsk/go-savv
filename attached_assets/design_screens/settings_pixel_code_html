@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#fef9ea",
+              "outline-variant": "#c6c6c6",
+              "on-tertiary-container": "#ffffff",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#7b5644",
+              "inverse-on-surface": "#f6f1e2",
+              "secondary-fixed": "#73d9b5",
+              "inverse-primary": "#c6c6c6",
+              "secondary-fixed-dim": "#56bd9b",
+              "on-primary-fixed": "#ffffff",
+              "primary-container": "#3b3b3b",
+              "surface-container-highest": "#e7e2d4",
+              "tertiary": "#543324",
+              "primary-fixed-dim": "#474747",
+              "inverse-surface": "#323127",
+              "primary": "#000000",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed-dim": "#613e2e",
+              "on-tertiary": "#ffdbcc",
+              "on-surface-variant": "#474747",
+              "surface-container-high": "#ede8d9",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "background": "#fef9ea",
+              "on-background": "#1d1c13",
+              "surface-container-low": "#f8f3e4",
+              "on-secondary-container": "#002117",
+              "surface-variant": "#e7e2d4",
+              "surface-container": "#f3eedf",
+              "secondary": "#006c52",
+              "surface-tint": "#5e5e5e",
+              "on-tertiary-fixed": "#ffffff",
+              "on-primary": "#e2e2e2",
+              "on-primary-container": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed": "#002117",
+              "tertiary-container": "#946b59",
+              "primary-fixed": "#5e5e5e",
+              "on-tertiary-fixed-variant": "#ffdbcc",
+              "on-error-container": "#410002",
+              "on-surface": "#1d1c13",
+              "outline": "#777777",
+              "surface-bright": "#fef9ea",
+              "on-primary-fixed-variant": "#e2e2e2",
+              "on-secondary-fixed-variant": "#004433",
+              "secondary-container": "#81e7c3",
+              "surface-dim": "#dedacb"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Space Grotesk"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .pixel-shadow {
+        box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+      }
+      .active-pixel-shadow {
+        box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-orange-50 dark:bg-stone-900 flex justify-between items-center w-full px-6 h-16 docked full-width top-0 z-40">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest overflow-hidden border-2 border-primary">
+<img alt="Pixel-art character profile" data-alt="Sophisticated 8-bit pixel art character portrait with a minimalist editorial aesthetic on a warm cream background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkWagVRsPy_Gr8gbeOtVJCuDSPUCZfa1g4u0rYW2Z_4XnwVOJTpBdXauAN9IW2sp3BBDNprQ_E0PUOv4Q_ocv7rnIS5Omzos-ydmw2aedQDjWCDagwbCFFjbNenP594L-efklAAYXGXfzFimETSYFHLUUtMGWjET_FoFbHIyJ7bDQpIvqeAtkJJ5b9j32cvouOjV7KpfYTdJf6_DNnBH7SY4OT4vdAPbU3OiYGhysZX2LN5LRQtrB4DG8O3r8w_R-aBU-ryQu5_vYt"/>
+</div>
+<h1 class="font-['Space_Grotesk'] font-bold tracking-tighter text-black dark:text-white text-2xl font-black uppercase tracking-widest">GoSav</h1>
+</div>
+<button class="material-symbols-outlined text-black dark:text-white p-2 hover:bg-stone-200/50 dark:hover:bg-stone-700/50 active:translate-y-0.5 active:translate-x-0.5 transition-all">
+            notifications
+        </button>
+</header>
+<main class="flex-grow p-6 pb-32">
+<div class="max-w-md mx-auto space-y-8">
+<!-- Hero Title -->
+<section class="space-y-2">
+<h2 class="text-4xl font-black font-headline tracking-tight text-primary uppercase">Settings</h2>
+<div class="h-1 w-16 bg-secondary"></div>
+</section>
+<!-- Settings Options Bento Grid -->
+<div class="grid grid-cols-1 gap-6">
+<!-- Option: Change Daily Goal -->
+<button class="group relative bg-surface-container-low p-6 rounded-xl text-left border-2 border-transparent hover:border-primary transition-all flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-secondary-container p-3 rounded-lg border-2 border-primary">
+<span class="material-symbols-outlined text-primary">target</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-wider text-outline">Configuration</p>
+<h3 class="text-lg font-bold text-primary">Change Daily Goal</h3>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<!-- Option: Change Avatar -->
+<button class="group relative bg-surface-container-low p-6 rounded-xl text-left border-2 border-transparent hover:border-primary transition-all flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-highest p-3 rounded-lg border-2 border-primary">
+<span class="material-symbols-outlined text-primary">face</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-wider text-outline">Identity</p>
+<h3 class="text-lg font-bold text-primary">Change Avatar</h3>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<!-- Option: Manage Permissions -->
+<button class="group relative bg-surface-container-low p-6 rounded-xl text-left border-2 border-transparent hover:border-primary transition-all flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-tertiary-container p-3 rounded-lg border-2 border-primary">
+<span class="material-symbols-outlined text-on-tertiary-container">lock</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-wider text-on-tertiary">Security</p>
+<h3 class="text-lg font-bold text-primary">Manage Permissions</h3>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+<!-- Input Component (Matching Onboarding) -->
+<section class="mt-12 space-y-6 bg-surface-container-lowest p-8 rounded-xl border-2 border-primary pixel-shadow">
+<div class="space-y-4">
+<label class="block text-sm font-bold text-primary uppercase tracking-tighter">Quick Update Currency</label>
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-none rounded-xl p-4 font-bold text-primary placeholder:text-outline focus:ring-2 focus:ring-secondary transition-all" placeholder="USD ($)" type="text"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">payments</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-secondary rounded-full"></div>
+<span class="text-xs font-bold text-primary uppercase">Auto-save Enabled</span>
+</div>
+<button class="bg-primary text-on-primary font-bold py-3 px-8 rounded-xl active:translate-y-1 active:translate-x-1 transition-all">
+                        SAVE CHANGES
+                    </button>
+</div>
+</section>
+<!-- Decorative Visual -->
+<div class="relative h-48 rounded-xl overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="vintage 8-bit computer hardware aesthetic with soft cream lighting and technical textures for a sophisticated retro feel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSZG1QQ9tpE5_HPFerZBA41yae8lo5UTR07ytDcMEpiTV_XAmeCoZsQzrGwpMhkzRpJJrmTJM7jvWu7-aqAl-l7Pk8qqkIz9xRO1NVqXy-ezaNRzTttfU4nR1Ix-M_g_8hOqfT2pDeqHUsxuHUu7zE8HP_hIaTk4N2JDzKEn656hHHp_m9XgzV3A7hZv7h8fw7dHFJ_2i2-MsIdtfbkVisOtvtZbqWUXl5FuGDpiywGjF2dbJB7RQbD61uOC7UrNAKqv9nh71V0kg-"/>
+<div class="absolute inset-0 bg-secondary/10 flex items-center justify-center p-8">
+<p class="text-center font-bold text-primary leading-tight uppercase tracking-tighter text-xl">
+                        Nurturing your wealth,<br/>one pixel at a time.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl border-t-4 border-black dark:border-stone-800 bg-orange-50 dark:bg-stone-900 flex justify-around items-center px-4 pt-2 pb-6">
+<a class="flex flex-col items-center justify-center text-stone-600 dark:text-stone-400 px-4 py-1 hover:bg-stone-200 dark:hover:bg-stone-800 active:translate-y-1 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-600 dark:text-stone-400 px-4 py-1 hover:bg-stone-200 dark:hover:bg-stone-800 active:translate-y-1 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">History</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-400 rounded-xl px-4 py-1 border-2 border-black dark:border-emerald-500 active:translate-y-1 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">Settings</span>
+</a>
+</nav>
+</body></html>
