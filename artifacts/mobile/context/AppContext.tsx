@@ -1,4 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { TransactionService } from "@/services/NativeTransactions";
+import { PermissionsAndroid, Platform } from "react-native";
 import React, {
   createContext,
   useCallback,
@@ -157,9 +159,60 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [selectedAnimal, setSelectedAnimalState] = useState<AnimalType>("panda");
   const [userName, setUserNameState] = useState<string>("");
 
+  const addTransaction = useCallback(
+    async (t: Omit<Transaction, "id">) => {
+      const id = Date.now().toString() + Math.random().toString(36).substr(2, 9);
+      const newTx: Transaction = { ...t, id };
+      setTransactions((prev) => {
+        const updated = [newTx, ...prev];
+        AsyncStorage.setItem(STORAGE_KEYS.transactions, JSON.stringify(updated));
+        return updated;
+      });
+    },
+    []
+  );
+
+  const deleteTransaction = useCallback(
+    async (id: string) => {
+      setTransactions((prev) => {
+        const updated = prev.filter((t) => t.id !== id);
+        AsyncStorage.setItem(STORAGE_KEYS.transactions, JSON.stringify(updated));
+        return updated;
+      });
+    },
+    []
+  );
+
+  const requestPermissions = useCallback(async () => {
+    if (Platform.OS !== "android") return;
+    try {
+      const granted = await PermissionsAndroid.requestMultiple([
+        PermissionsAndroid.PERMISSIONS.READ_SMS,
+        PermissionsAndroid.PERMISSIONS.RECEIVE_SMS,
+      ]);
+      console.log("Permissions status:", granted);
+    } catch (err) {
+      console.warn(err);
+    }
+  }, []);
+
   useEffect(() => {
     loadData();
-  }, []);
+    requestPermissions();
+    
+    // Subscribe to native transaction detections
+    const unsubscribe = TransactionService.subscribe((ntx) => {
+      addTransaction({
+        amount: ntx.amount,
+        merchant: ntx.merchant || "Unknown Merchant",
+        type: ntx.type.toLowerCase() as "debit" | "credit",
+        timestamp: ntx.timestamp,
+        category: "System"
+      });
+    });
+
+    return () => unsubscribe();
+  }, [addTransaction]);
 
   async function loadData() {
     try {
@@ -173,12 +226,55 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           AsyncStorage.getItem(STORAGE_KEYS.userName),
         ]);
 
-      if (txJson) setTransactions(JSON.parse(txJson));
+      let currentTx: Transaction[] = [];
+      if (txJson) {
+        currentTx = JSON.parse(txJson);
+        setTransactions(currentTx);
+      }
+      
       if (goalJson) setDailyGoalState(JSON.parse(goalJson));
       if (summariesJson) setDailySummaries(JSON.parse(summariesJson));
       if (onboardedJson) setHasOnboarded(JSON.parse(onboardedJson));
       if (animalJson) setSelectedAnimalState(JSON.parse(animalJson));
       if (userNameJson) setUserNameState(JSON.parse(userNameJson));
+
+      // Sync Native transactions that might have been received while app was closed
+      if (Platform.OS === 'android') {
+        const nativeTxs = await TransactionService.getTransactions();
+        if (nativeTxs && nativeTxs.length > 0) {
+          setTransactions(prev => {
+            const updated = [...prev];
+            let changed = false;
+            
+            for (const ntx of nativeTxs) {
+              const isDuplicate = prev.some(t => 
+                Math.abs(t.timestamp - ntx.timestamp) < 5000 && // Within 5 seconds
+                t.amount === ntx.amount &&
+                t.type === ntx.type.toLowerCase()
+              );
+              
+              if (!isDuplicate) {
+                updated.push({
+                  id: `native-${ntx.timestamp}-${Math.random().toString(36).substr(2, 4)}`,
+                  amount: ntx.amount,
+                  merchant: ntx.merchant || "Unknown Merchant",
+                  type: ntx.type.toLowerCase() as 'debit' | 'credit',
+                  timestamp: ntx.timestamp,
+                  category: 'System'
+                });
+                changed = true;
+              }
+            }
+            
+            if (changed) {
+              updated.sort((a, b) => b.timestamp - a.timestamp);
+              AsyncStorage.setItem(STORAGE_KEYS.transactions, JSON.stringify(updated));
+              return updated;
+            }
+            return prev;
+          });
+        }
+      }
     } catch (_) {}
   }
 
@@ -194,32 +290,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const consistentDays = dailySummaries.filter((s) => s.underGoal).length;
 
   const avatar = computeAvatar(dailySpend, dailyGoal, consistentDays);
-
-  const addTransaction = useCallback(
-    async (t: Omit<Transaction, "id">) => {
-      const id = Date.now().toString() + Math.random().toString(36).substr(2, 9);
-      const newTx: Transaction = { ...t, id };
-      const updated = [newTx, ...transactions];
-      setTransactions(updated);
-      await AsyncStorage.setItem(
-        STORAGE_KEYS.transactions,
-        JSON.stringify(updated)
-      );
-    },
-    [transactions]
-  );
-
-  const deleteTransaction = useCallback(
-    async (id: string) => {
-      const updated = transactions.filter((t) => t.id !== id);
-      setTransactions(updated);
-      await AsyncStorage.setItem(
-        STORAGE_KEYS.transactions,
-        JSON.stringify(updated)
-      );
-    },
-    [transactions]
-  );
 
   const setDailyGoal = useCallback(async (goal: number) => {
     setDailyGoalState(goal);
