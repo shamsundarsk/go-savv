@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { Feather } from "@expo/vector-icons";
+import { Feather, Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AnimalAvatar from "@/components/AnimalAvatar";
@@ -18,9 +18,9 @@ import Colors from "@/constants/colors";
 import { useApp } from "@/context/AppContext";
 
 const ANIMAL_HAPPY: Record<string, any> = {
-  panda: require("@/assets/images/animals/panda_happy.png"),
-  cat: require("@/assets/images/animals/cat_happy.png"),
-  dog: require("@/assets/images/animals/dog_happy.png"),
+  panda: require("@/assets/images/animals/panda_happy_3d.jpg"),
+  cat: require("@/assets/images/animals/cat_happy_3d.jpg"),
+  dog: require("@/assets/images/animals/dog_happy_3d.jpg"),
 };
 
 const SEGMENT_COUNT = 8;
@@ -35,9 +35,9 @@ function getDateStr(): string {
 }
 
 function fmtCurrency(amount: number): string {
-  if (amount >= 100000) return `$${(amount / 100000).toFixed(1)}L`;
-  if (amount >= 1000) return `$${(amount / 1000).toFixed(1)}K`;
-  return `$${amount.toFixed(0)}`;
+  if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)}L`;
+  if (amount >= 1000) return `₹${(amount / 1000).toFixed(1)}K`;
+  return `₹${amount.toFixed(0)}`;
 }
 
 export default function HomeScreen() {
@@ -68,6 +68,18 @@ export default function HomeScreen() {
     WARNING: "Getting Worried",
     CRITICAL: "Please Help!",
   };
+
+  const getMoodDisplay = (state: string) => {
+    switch (state) {
+      case "EXCELLENT": return { text: "Happy", icon: "heart", color: Colors.light.secondary };
+      case "GOOD": return { text: "Calm", icon: "star", color: Colors.light.primary };
+      case "AVERAGE": return { text: "Neutral", icon: "ellipse", color: Colors.light.outline };
+      case "WARNING": return { text: "Stressed", icon: "warning", color: Colors.light.error };
+      case "CRITICAL": return { text: "Exhausted", icon: "alert-circle", color: Colors.light.error };
+      default: return { text: "Happy", icon: "heart", color: Colors.light.secondary };
+    }
+  };
+  const moodDisplay = getMoodDisplay(avatar.state);
 
   return (
     <View style={styles.root}>
@@ -110,15 +122,15 @@ export default function HomeScreen() {
 
         <View style={styles.bentoGrid}>
           <View style={styles.avatarCard}>
-            <AnimalAvatar avatar={avatar} animal={selectedAnimal} size={140} />
+            <AnimalAvatar avatar={avatar} animal={selectedAnimal} size={250} dailySpend={dailySpend} />
             <View style={styles.statusHud}>
               <View>
                 <Text style={styles.hudStatusLabel}>Status</Text>
                 <Text style={styles.hudStatusValue}>{stateLabel[avatar.state]}</Text>
               </View>
               <View style={styles.hudRight}>
-                <Feather name="heart" size={18} color={Colors.light.secondary} />
-                <Text style={styles.hudMood}>Happy</Text>
+                <Ionicons name={moodDisplay.icon as any} size={18} color={moodDisplay.color} />
+                <Text style={styles.hudMood}>{moodDisplay.text}</Text>
               </View>
             </View>
           </View>
@@ -126,7 +138,7 @@ export default function HomeScreen() {
           <View style={styles.sideCol}>
             <View style={styles.energyCard}>
               <View style={styles.energyTop}>
-                <Feather name="zap" size={22} color={Colors.light.secondary} />
+                <Ionicons name="flash" size={22} color={Colors.light.secondary} />
                 <Text style={styles.energyPct}>{avatar.energy}%</Text>
               </View>
               <Text style={styles.energyLabel}>Energy Level</Text>

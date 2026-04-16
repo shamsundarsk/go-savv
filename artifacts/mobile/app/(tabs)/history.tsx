@@ -39,9 +39,9 @@ function groupByDate(txs: Transaction[]): { date: string; label: string; items: 
 }
 
 function fmtCurrency(amount: number): string {
-  if (amount >= 100000) return `$${(amount / 100000).toFixed(1)}L`;
-  if (amount >= 1000) return `$${(amount / 1000).toFixed(1)}K`;
-  return `$${amount.toFixed(0)}`;
+  if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)}L`;
+  if (amount >= 1000) return `₹${(amount / 1000).toFixed(1)}K`;
+  return `₹${amount.toFixed(0)}`;
 }
 
 export default function HistoryScreen() {

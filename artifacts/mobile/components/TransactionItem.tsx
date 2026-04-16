@@ -25,9 +25,9 @@ const CATEGORY_ICONS: Record<string, { icon: string; bg: string }> = {
 };
 
 function fmtCurrency(amount: number): string {
-  if (amount >= 100000) return `$${(amount / 100000).toFixed(1)}L`;
-  if (amount >= 1000) return `$${(amount / 1000).toFixed(1)}K`;
-  return `$${amount.toFixed(0)}`;
+  if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)}L`;
+  if (amount >= 1000) return `₹${(amount / 1000).toFixed(1)}K`;
+  return `₹${amount.toFixed(0)}`;
 }
 
 function fmtTime(ts: number): string {

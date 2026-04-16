@@ -35,6 +35,14 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "origin": "https://replit.com/"
+      },
+      "eas": {
+        "projectId": "48e80667-00d2-424f-9025-0ef6891e8700"
+      }
     }
   }
 }

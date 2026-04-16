@@ -1,20 +1,20 @@
 import { Tabs } from "expo-router";
-import { Feather } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Colors from "@/constants/colors";
 
-function TabBarIcon({ name, focused }: { name: any; focused: boolean }) {
+function TabBarIcon({ name, focused, label }: { name: any; focused: boolean; label: string }) {
   return (
     <View style={[styles.tabItem, focused && styles.tabItemActive]}>
-      <Feather
+      <Ionicons
         name={name}
         size={20}
         color={focused ? Colors.light.secondary : Colors.light.outline}
       />
       <Text style={[styles.tabLabel, focused && styles.tabLabelActive]}>
-        {name === "home" ? "Home" : name === "list" ? "History" : "Settings"}
+        {label}
       </Text>
     </View>
   );
@@ -29,7 +29,6 @@ export default function TabLayout() {
         headerShown: false,
         tabBarShowLabel: false,
         tabBarStyle: {
-          position: "absolute",
           backgroundColor: Colors.light.surface,
           borderTopWidth: 4,
           borderTopColor: Colors.light.primary,
@@ -42,19 +41,19 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          tabBarIcon: ({ focused }) => <TabBarIcon name="home" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name={focused ? "home" : "home-outline"} label="Home" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="history"
         options={{
-          tabBarIcon: ({ focused }) => <TabBarIcon name="list" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name={focused ? "time" : "time-outline"} label="History" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
-          tabBarIcon: ({ focused }) => <TabBarIcon name="settings" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name={focused ? "settings" : "settings-outline"} label="Settings" focused={focused} />,
         }}
       />
     </Tabs>
@@ -69,9 +68,10 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 10,
     gap: 2,
+    marginTop: 4,
   },
   tabItemActive: {
-    backgroundColor: "#D5F5EA",
+    backgroundColor: "#E0F5EC",
     borderWidth: 2,
     borderColor: Colors.light.primary,
   },

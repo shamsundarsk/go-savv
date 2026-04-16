@@ -220,7 +220,7 @@ export default function SettingsScreen() {
             <View style={styles.statDivider} />
             <View style={styles.statBox}>
               <Text style={[styles.statValue, { color: Colors.light.error }]}>
-                ${Math.round(totalSpent)}
+                ₹{Math.round(totalSpent)}
               </Text>
               <Text style={styles.statLabel}>Total Spent</Text>
             </View>
